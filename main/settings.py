@@ -1,223 +1,138 @@
 import os
 from pathlib import Path
-# from dotenv import load_dotenv
-# from django.core.cache import cache
 
-
-# cache.clear()
-# if load_dotenv():
-#     print('success')
-# else:
-#     print('failed')
-
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv("SECRET_KEY", "default-secret-key")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-# import pdb;pdb.set_trace()
-DEBUG = os.getenv("IS_DEV_ENV", "false").lower() in ("true") #production
-print('THIS IS THE VALUE OF DEBUG', DEBUG)
-# DEBUG = True
+# Debug settings (true only if IS_DEV_ENV=true)
+DEBUG = os.getenv("IS_DEV_ENV", "false").lower() == "true"
+print("THIS IS THE VALUE OF DEBUG", DEBUG)
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ["*"]
 
-
-# Application definition
-
-
-SITE_ID = int(os.getenv("SITE_ID", "3")) #production
+SITE_ID = int(os.getenv("SITE_ID", "3"))
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'app',
-    
-    # adding google authentication
-    'django.contrib.sites',
-    'allauth',
-    'allauth.account',
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.google',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "app",
 
+    # Google Auth
+    "django.contrib.sites",
+    "allauth",
+    "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
 ]
 
-# SOCIALACCOUNT_PROVIDERS = {
-#     "google": {
-#         "SCOPE": ["profile", "email"],
-#         "AUTH_PARAMS": {"access_type": "online"},
-#         "OAUTH_PKCE_ENABLED": True,  # ✅ Enables direct login without user confirmation
-#     }
-# }
-
 SOCIALACCOUNT_PROVIDERS = {
-    'google': {
-        'SCOPE': ["profile", "email"],
-        'APP': {
-            'client_id': os.getenv("SOCIAL_AUTH_GOOGLE_OAUTH2_KEY", "val"),
-            'secret': os.getenv("SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET", "val"),
-            'key': ''
+    "google": {
+        "SCOPE": ["profile", "email"],
+        "APP": {
+            "client_id": os.getenv("SOCIAL_AUTH_GOOGLE_OAUTH2_KEY", ""),
+            "secret": os.getenv("SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET", ""),
+            "key": ""
         }
-        # "AUTH_PARAMS": {
-        #     "redirect_uri": "https://www.iscap.in/accounts/google/login/callback/"
-        # }
     }
 }
 
-
 CSRF_TRUSTED_ORIGINS = [
-    "https://www.iscap.in",  
-    "http://www.iscap.in" , 
+    "https://www.iscap.in",
+    "http://www.iscap.in",
+    "https://iscap-service.onrender.com",  # ✅ Render domain
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware', 
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'allauth.account.middleware.AccountMiddleware',
-    
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
 ]
 
-ROOT_URLCONF = 'main.urls'
-
+ROOT_URLCONF = "main.urls"
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'main.wsgi.application'
+WSGI_APPLICATION = "main.wsgi.application"
 
-
-# Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-#     }
-# }
-
-# import pdb;pdb.set_trace()
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv("POSTGRES_DB", "val"),       # Database name
-        'USER': os.getenv("POSTGRES_USER", "val"),                 # Database user
-        'PASSWORD': os.getenv("POSTGRES_PASSWORD", "val"),        # Database password
-        'HOST': os.getenv("POSTGRES_HOST", "val"),                # Database host (use 'localhost' for local development)
-        'PORT': os.getenv("POSTGRES_PORT", "val"),                 # Default PostgreSQL port
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.getenv("POSTGRES_DB", ""),
+        "USER": os.getenv("POSTGRES_USER", ""),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD", ""),
+        "HOST": os.getenv("POSTGRES_HOST", ""),
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),
     }
 }
 
-# Password validation
-        # 'NAME': os.getenv("POSTGRES_DB"),       # Database name
-        # 'USER': os.getenv("POSTGRES_USER"),                     # Database user
-        # 'PASSWORD': os.getenv("POSTGRES_PASSWORD"),        # Database password
-        # 'HOST': os.getenv("POSTGRES_HOST"),                # Database host (use 'localhost' for local development)
-        # 'PORT': os.getenv("POSTGRES_PORT"),                     # Default PostgreSQL port
-# https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
-
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-
-# Internationalization
-# https://docs.djangoproject.com/en/5.1/topics/i18n/
-
-LANGUAGE_CODE = 'en-us'
-
-TIME_ZONE = 'UTC'
-
+LANGUAGE_CODE = "en-us"
+TIME_ZONE = "UTC"
 USE_I18N = True
-
 USE_TZ = True
 
+STATIC_URL = "/static/"
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
-
-# localhost
-STATIC_URL = '/static/'
-# 
 if DEBUG:
-    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-    STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+    STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+    STATICFILES_DIRS = [os.path.join(BASE_DIR, "static")]
 else:
-    STATIC_ROOT = BASE_DIR / 'staticfiles'
-    STATICFILES_DIRS = [BASE_DIR / 'static']
+    STATIC_ROOT = BASE_DIR / "staticfiles"
+    STATICFILES_DIRS = [BASE_DIR / "static"]
+    STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
-# # production
-# STATIC_URL = '/static/'
-# STATICFILES_DIRS = [BASE_DIR / 'static']
-
-
-if not DEBUG:
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
-
-
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTHENTICATION_BACKENDS = [
-    "django.contrib.auth.backends.ModelBackend", 
+    "django.contrib.auth.backends.ModelBackend",
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
 
-
-LOGIN_REDIRECT_URL="/home"
-LOGOUT_REDIRECT_URL="/"
+LOGIN_REDIRECT_URL = "/home"
+LOGOUT_REDIRECT_URL = "/"
 ACCOUNT_LOGOUT_ON_GET = True
 
 ACCOUNT_ADAPTER = "app.adapter.MyAccountAdapter"
 SOCIALACCOUNT_ADAPTER = "app.adapter.MySocialAccountAdapter"
 
-SOCIALACCOUNT_AUTO_SIGNUP = True  # Ensures Google login doesn't ask for extra details
-ACCOUNT_SIGNUP_OPEN = True  #  Enables automatic signup
-SOCIALACCOUNT_LOGIN_ON_GET = True  #  Prevents extra Allauth login pages
-ACCOUNT_SIGNUP_REDIRECT_URL = "/home"  #  Redirects users to login page if signup is required
-ACCOUNT_LOGOUT_REDIRECT_URL = "/"  #  Redirects users to login page after logout
+SOCIALACCOUNT_AUTO_SIGNUP = True
+ACCOUNT_SIGNUP_OPEN = True
+SOCIALACCOUNT_LOGIN_ON_GET = True
+ACCOUNT_SIGNUP_REDIRECT_URL = "/home"
+ACCOUNT_LOGOUT_REDIRECT_URL = "/"
 
+# Security for production
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
