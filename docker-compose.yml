@@ -1,0 +1,34 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: db
+    restart: always
+    environment:
+      POSTGRES_DB: iscap
+      POSTGRES_USER: zaid
+      POSTGRES_PASSWORD: zaid8491
+    ports:
+      - "5432:5432"
+    volumes:
+      - D:\pgdata:/var/lib/postgresql/data
+    networks:
+      - postgres_network
+  
+  iscap:
+    build:
+      context: .
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    networks:
+      - postgres_network
+
+
+networks:
+  postgres_network:
+    driver: bridge
+# docker network connect desktop_default iscap

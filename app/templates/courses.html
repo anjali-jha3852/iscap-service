@@ -1,0 +1,76 @@
+{% extends 'base.html' %} {%load static%} {%block content%}
+<style>
+  .main-button a:hover{
+    outline: 2px solid #7a6ad8;
+  }
+</style>
+<div class="main-banner modify" id="top"></div>
+<section class="section courses" id="courses">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <div class="section-heading">
+          <h1>Main Courses</h1>
+          <p style="display: flex; flex-wrap: wrap; padding: 20px;">To advance your career, ISCAP Services offers professionally led programs for software and soft skill development. In order to keep you ahead in the cutthroat job market of today, our courses concentrate on enhancing your technical, leadership, communication, and problem-solving abilities. Through practical instruction, credentials, and internships, you will acquire the self-assurance and proficiency required for career success. Start your educational journey right now by looking through our extensive selection of courses below!!</p>
+        </div>
+      
+      </div>
+    </div>
+
+    <div class="row event_box">
+      <div
+        class="col-lg-6 col-md-6 align-self-center mb-30 event_outer col-md-6 design"
+      >
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);">
+          <!-- <div class="thumb">
+           <img src="" alt="">
+            <span class="category">Webdesign</span>
+            <span class="price"
+              ><h6><em>$</em>160</h6></span
+            >
+          </div> -->
+          
+          <div class="down-content">
+            
+            <h4>Soft Skills Development</h4>
+            <span class="author skill-description">Our Soft Skill Development Course enhances communication skills, logical reasoning, LinkedIn profile maintenance, and professional etiquette. Gain confidence.</span>
+          </div>
+        
+        <div class="main-button" style="display: flex; justify-content: right; padding-bottom: 10px; padding-right: 20px;">
+          <a href="{%url 'softskill'%}">Explore <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        </div>
+      </div>
+      <div
+        class=" col-lg-6 col-md-6 align-self-center mb-30 event_outer col-md-6 development"
+      >
+      
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);">
+          <!-- <div class="thumb">
+           
+              <img src="" alt=""><img/>
+            <span class="category">ISCAP</span>
+            <span class="price"
+              ><h6><em>$</em>340</h6></span
+            >
+          </div> -->
+          <div class="down-content">
+            
+            <h4>Software Skill Development</h4>
+            <span class="author skill-description">Our Software Skill Development Course offers in-depth learning of Python, Java, C++, and other programming languages, along with specialized training in web development.</span>
+          </div>
+        <div class="main-button" style="display: flex; justify-content: right; padding-bottom: 10px; padding-right: 20px;">
+          <a href="{%url 'codeskill'%}">Explore <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        </div>
+      
+      </div>
+     
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{%endblock%}

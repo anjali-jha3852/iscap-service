@@ -1,0 +1,197 @@
+{% extends 'base.html' %} {%load static%} {%block content%}
+{% load socialaccount %}
+
+<style>
+
+ @media (max-width: 968px) {
+    .section-heading {
+        text-align: center;
+        background-color: rgba(80, 101, 193, 0.64); /* Ensuring visibility */
+        backdrop-filter: blur(5px);
+        padding: 10px;
+        max-width: 100%;
+        border-radius: 15px;
+    }
+
+    .contact-us-content {
+        max-width: 100%; /* Adjust width for smaller screens */
+        padding: 30px;
+    }
+
+    .testimonials:before {
+        background-color: rgba(127, 119, 236, 0.9); /* Stronger color for visibility */
+    }
+}
+
+
+
+#contact-form button {
+    background-color: rgba(255, 255, 255, 0.969); /* Make the background transparent */
+    height: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0px 25px;
+    border-radius: 25px; /* Rounded corners */
+    color: #f5eded; /* Text color */
+    transition: all 0.4s; /* Smooth transition for hover effects */
+    position: relative;
+    z-index: 3;
+    cursor: pointer; /* Add pointer cursor for better UX */
+    outline: none; /* Remove default focus outline */
+    
+}
+
+/* Hover effect (optional) */
+#contact-form button:hover {
+    background-color: rgba(131, 255, 106, 0.803); /* Slight background on hover */
+}
+  #bg-video {
+    position: fixed; /* Fixed to prevent scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure full coverage */
+    z-index: -1; /* Push the video behind all content */
+}
+
+
+
+.testimonials:before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  height: 100%;
+  background-color: #7f77ecbd;
+  backdrop-filter: blur(5px);
+  content: '';
+  border-top-left-radius: 500px;
+  border-bottom-left-radius: 500px;
+}
+
+
+
+.testimonials .section-heading p {
+  margin-top: 50px;
+}
+
+.contact-us-content {
+    background-color: rgba(255, 255, 255, 0.561); /* Ensure readability */
+    backdrop-filter: blur(2px);
+    padding: 70px 40px;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+</style>
+
+<video autoplay muted loop id="bg-video">
+  <source src="{% static 'videos/animation.mp4' %}" type="video/mp4">
+  
+</video>
+<div class="section testimonials">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <!-- here -->
+        <div class="contact-us-content">
+          <div class="logo" style=" max-width: 130px;
+    animation: fadeInLeft 0.4s both 0.4s; margin: auto;">
+          <img src="{% static 'images/logo.png'%}" alt="">
+        </div>
+        <p style=" align-items: center; justify-content: center; text-align: center; font-size: 1.1rem; padding-top: 28px; font-weight: 600; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); text-transform: capitalize;">Unleash our services by logging in with your Google account</p>
+          <div class="login" style="display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; font-weight: 100; ">
+            
+            <!-- <h3 style="color: rgb(11, 11, 11); background: linear-gradient(90deg, rgba(53, 85, 212, 0.947), rgba(5, 190, 5, 0.858), rgba(176, 38, 63, 0.911), rgba(245, 161, 6, 0.88));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; -->
+            <h3 style="color: black;  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); ">Login With Google</h3>
+          </div>
+          <form id="contact-form" action="" method="post">
+            {% csrf_token %}
+            <div class="row">
+              
+              <div class="col-lg-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="orange-button">
+                    
+                    <a href="{% provider_login_url 'google' method='oauth2' %}?next=/""><i class="fab fa-google"></i> &nbsp; Login</a>
+                   
+                  </button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+
+
+      </div>
+      <div class="col-lg-6 align-self-center">
+        <div class="section-heading">
+          <h3 style="text-transform: capitalize; color: rgb(255, 255, 255); margin-left: -20px; font-size: 2.3rem;  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">ISCAP - Services</h3>
+          <h4 style="color: rgb(255, 255, 255); padding-top: 3.7rem; margin-bottom: -2.5rem;  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">Welcome at ISCAP Services</h4>
+          <p style="color: rgb(255, 255, 255);">
+            Log in to ISCAP Services and take the next step in your professional journey. From career counseling to top-package placements, we provide expert guidance to help you choose the right stream, UG course, or department. Gain in-demand skills through our skill development courses and hands-on internships, leading to direct hiring opportunities based on your performance. Earn valuable certifications, including internship completion, course completion, and LORs. Top performers can access stipend-based extended internships or secure full-time/contract roles with ISCAP or its clients. <br> <br> <span style=" text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); font-size: 1.2rem; font-weight: 500;"> Start your journey with ISCAP today—Learn, Intern, Get Hired!</span> </p>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+ <!-- <div class="contact-us section" id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 align-self-center" >
+        <div class="section-heading">
+          <h3 style="text-transform: capitalize; color: rgb(255, 255, 255); margin-left: -20px;">ISCAP - Services</h3>
+          <h5 style="color: rgb(255, 255, 255); padding-top: 3.7rem;">Welcome at ISCAP Services</h5>
+          <p style="color: rgb(255, 255, 255);">
+            Log in to ISCAP Services and take the next step in your professional journey. From career counseling to top-package placements, we provide expert guidance to help you choose the right stream, UG course, or department. Gain in-demand skills through our skill development courses and hands-on internships, leading to direct hiring opportunities based on your performance. Earn valuable certifications, including internship completion, course completion, and LORs. Top performers can access stipend-based extended internships or secure full-time/contract roles with ISCAP or its clients.
+          </p>
+          <p style="color: #ffffff; font-size: 1.1rem; padding-left: 10px;">Start your journey with ISCAP today—Learn, Intern, Get Hired!</p>
+          
+        </div>
+      </div>
+
+
+      <div class="col-lg-6">
+        <div class="contact-us-content">
+          <div class="logo" style=" max-width: 130px;
+    animation: fadeInLeft 0.4s both 0.4s; margin: auto;">
+          <img src="{% static 'images/logo.png'%}" alt="">
+        </div>
+        <p style="display: flex; align-items: center; justify-content: center; text-align: center;">Unleash our services by logging in to your account</p>
+          <div class="login" style="display: flex; align-items: center; justify-content: center; text-align: center; padding: 38px; font-weight: 100; ">
+            
+            <h3 style="color: rgb(11, 11, 11);">Login With Google</h3>
+          </div>
+          <form id="contact-form" action="" method="post">
+            {% csrf_token %}
+            <div class="row">
+              
+              <div class="col-lg-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="orange-button">
+                    
+                    <a href="{% provider_login_url 'google' method='oauth2' %}?next=/""><i class="fab fa-google"></i> &nbsp; Login</a>
+                   
+                  </button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>  -->
+
+{%endblock%}

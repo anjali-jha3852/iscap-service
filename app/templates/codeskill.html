@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="main-banner modify" id="top"></div>
+<section class="section courses" id="courses">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <div class="section-heading">
+          <h1>Software Skill Development Courses</h1>
+          <p style="display: flex; flex-wrap: wrap; padding: 30px;">
+            Our Software Skill Development courses at ISCAP Services are designed to equip you with in-demand technical skills for a successful career. We offer expert-led training in Web Development, Data Science, Data Analytics, Data Engineering, Blockchain Technology, UI/UX Design, and more. With hands-on projects, certifications, and internship opportunities, you’ll gain practical experience and industry-ready expertise. Stay ahead in the tech world and build a strong foundation with ISCAP!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Course Cards -->
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 wordpress design">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/4avZWzepaZ2ap5Um8"><img src="{% static 'images/java.jpg' %}" alt="Java" /></a>
+            <span class="category">Java</span>
+            <span class="price"><h6><em>₹ </em>22,999</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Java Language</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/NcVUySdQtu2uF3qa8"><img src="{% static 'images/python.jpg' %}" alt="Python" /></a>
+            <span class="category">Python</span>
+            <span class="price"><h6><em>₹ </em>24,999</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Python Language</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 design wordpress">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/1GsX2QSUtiZutAxPA"><img src="{% static 'images/cpp.jpg' %}" alt="C++" /></a>
+            <span class="category">C++</span>
+            <span class="price"><h6><em>₹ </em>22,999</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>C++ Language</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/gTdCP9YbnvFLCb5A8"><img src="{% static 'images/sql.jpg' %}" alt="SQL" /></a>
+            <span class="category">S.Q.L</span>
+            <span class="price"><h6><em>₹ </em>21,999</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>S.Q.L</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/gTdCP9YbnvFLCb5A8"><img src="{% static 'images/analysis.jpeg' %}" alt="Data Analysis" /></a>
+            <span class="category">Data Analysis</span>
+            <span class="price"><h6><em>₹ </em>21,499</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Data Analysis</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/gTdCP9YbnvFLCb5A8"><img src="{% static 'images/aws.jpg' %}" alt="AWS" /></a>
+            <span class="category">A.W.S</span>
+            <span class="price"><h6><em>₹ </em>24,499</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Amazon Web Services</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Industrial Demand Courses Section -->
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <div class="section-heading" style="padding-top: 120px;">
+          <h1 style="color:rgb(218,165,32);">Industrial Demand Courses</h1>
+          <p style="display: flex; flex-wrap: wrap; padding: 20px;">
+            Our Industrial Demand Courses at ISCAP Services are tailored to equip you with cutting-edge skills that align with industry needs. We provide expert-led training in high-demand fields such as Industrial Automation, Robotics, Supply Chain Management, Manufacturing Processes, and Quality Control. Through hands-on projects, certifications, and internship opportunities, you’ll gain practical experience and industry-ready expertise. Stay ahead in the evolving industrial landscape and build a strong foundation for a thriving career with ISCAP!
+          </p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/h4o3FM1PmNeTNTFc8"><img src="{% static 'images/ai.jpg' %}" alt="AI" /></a>
+            <span class="category">Artificial Intelligence</span>
+            <span class="price"><h6><em>₹ </em>38,500</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Artificial Intelligence</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 wordpress development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/7o4bUwSoCZidxo4z6"><img src="{% static 'images/ml.jpg' %}" alt="Machine Learning" /></a>
+            <span class="category">Machine Learning</span>
+            <span class="price"><h6 ><em>₹ </em>35,599</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Machine Learning</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 design">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/G2jPFGEvvVth48gy5"><img src="{% static 'images/webdev.jpg' %}" alt="Web Development" /></a>
+            <span class="category">Web Development</span>
+            <span class="price"><h6><em>₹ </em>35,999</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Web Development</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/T5VVqE7hok6t5TSK8"><img src="{% static 'images/block.jpg' %}" alt="Blockchain" /></a>
+            <span class="category">Blockchain</span>
+            <span class="price"><h6><em>₹ </em>35,999</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Master Blockchain</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/gTdCP9YbnvFLCb5A8"><img src="{% static 'images/cloud.jpg' %}" alt="Cloud Computing" /></a>
+            <span class="category">Cloud Computing</span>
+            <span class="price"><h6><em>₹ </em>35,199</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Cloud Computing</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/T5VhsDpt9R54bfvw9"><img src="{% static 'images/data.jpg' %}" alt="Data Engineering" /></a>
+            <span class="category">Data Engineering</span>
+            <span class="price"><h6><em>₹ </em>36,500</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Data Engineering</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/sF5NcPergCqHQhss6"><img src="{% static 'images/tableau.png' %}" alt="Tableau" /></a>
+            <span class="category">Tableau</span>
+            <span class="price"><h6><em>₹ </em>35,599</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Learn Tableau</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 development">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/aXHXa5PcBfHHQy398"><img src="{% static 'images/power.jpg' %}" alt="Power BI" /></a>
+            <span class="category">Power BI</span>
+            <span class="price"><h6><em>₹ </em>35,499</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Master Power BI</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 align-self-center mb-30 event_outer col-md-6 design">
+        <div class="events_item" style="box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);">
+          <div class="thumb">
+            <a href="https://forms.gle/yxsn7BxAmhoY1gs6A"><img src="{% static 'images/datasc.jpg' %}" alt="Data Science" /></a>
+            <span class="category">Data Science</span>
+            <span class="price"><h6><em>₹ </em>37,660</h6></span>
+          </div>
+          <div class="down-content">
+            <span class="author">Tutor</span>
+            <h4>Data Science</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

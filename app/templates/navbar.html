@@ -1,0 +1,115 @@
+{%load static%}
+
+<!-- new navbar -->
+
+<header class="main-header">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg main-nav px-0">
+      <a class="navbar-brand" href="{%url 'home'%}">
+        <h2
+          style="
+            background: linear-gradient(
+              90deg,
+              rgba(53, 85, 212, 0.947),
+              rgba(5, 190, 5, 0.858),
+              rgba(176, 38, 63, 0.911),
+              rgba(245, 161, 6, 0.88)
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+          "
+        >
+          ISCAP
+        </h2>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#mainMenu"
+        aria-controls="mainMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="icon-bar icon-bar-1"></span>
+        <span class="icon-bar icon-bar-2"></span>
+        <span class="icon-bar icon-bar-3"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ml-auto text-uppercase f1">
+          <li>
+            <a href="{%url 'home'%}" class="active active-first">home</a>
+          </li>
+
+          <li>
+            <a href="{%url 'resume'%}">Resume builder</a>
+          </li>
+          <li>
+            <a href="{%url 'courses'%}">Courses</a>
+          </li>
+          <li>
+            <a href="{%url 'internship'%}">Internships</a>
+          </li>
+          <li>
+            <a href="{%url 'certificates'%}">Certificates</a>
+          </li>
+          <li>
+            <a href="{%url 'about'%}">About us</a>
+          </li>
+          <li class="scroll-to-section">
+            <!-- Icon that triggers the dropdown -->
+            {% if user.socialaccount_set.all %}
+            <a href="#" id="user-icon">
+            <img src="{{ user.socialaccount_set.all.0.get_avatar_url }}" alt="Profile Picture" 
+                 style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+        {% else %}
+        <i class="fa-solid fa-user"></i>
+        {% endif %}
+            </a>
+
+            <!-- Dropdown Menu -->
+            <ul class="dropdown-menu" id="dropdown-menu">
+              {%if user.is_authenticated %}
+              <li>
+                <a href="#" style="padding-left: 1.6rem;  cursor:default; text-decoration: underline;">{{ user.first_name }}</a>
+              </li>
+              <li style="color: red">
+                <i
+                  class="fa fa-sign-out"
+                  style="padding-right: 5px; padding-top: 5px"
+                ></i
+                ><a href="{% url 'account_logout' %}">Logout</a>
+              </li>
+              {% endif %}
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <!-- /.container -->
+</header>
+<script>
+  // Select the icon and dropdown menu
+  const userIcon = document.getElementById("user-icon");
+  const dropdownMenu = document.getElementById("dropdown-menu");
+
+  // Add a click event listener to the icon
+  userIcon.addEventListener("click", function (event) {
+    event.preventDefault(); // Prevent the default link behavior
+
+    // Toggle the 'active' class on the dropdown menu
+    dropdownMenu.classList.toggle("active");
+  });
+
+  // Close the dropdown if the user clicks outside of it
+  document.addEventListener("click", function (event) {
+    const target = event.target;
+
+    // Check if the click is outside the dropdown and icon
+    if (!target.closest("#user-icon") && !target.closest(".dropdown-menu")) {
+      dropdownMenu.classList.remove("active");
+    }
+  });
+</script>

@@ -1,0 +1,677 @@
+{% extends 'base.html' %} {%load static%} {%block content%}
+<style>
+  .main-button a:hover{
+    outline: 2px solid #7a6ad8;
+  }
+</style>
+<div class="main-banner" id="top">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="owl-carousel owl-banner">
+          <div class="item item-1">
+            <div class="header-text">
+              <!-- <span class="category">ISCAP</span> -->
+              <h2>With ISCAP, Everything Is Easier</h2>
+              <p>
+                With ISCAP Services, you can acquire practical experience,
+                marketable skills, and job chances. We make learning and career
+                advancement easy and accessible through anything from expert-led
+                courses to internships and work placements.
+              </p>
+              <div class="buttons">
+                <div class="icon-button">
+                  <a href="#about"><i class="fa fa-play"></i> What's ISCAP?</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="item item-2">
+            <div class="header-text">
+              <!-- <span class="category">Best Result</span> -->
+              <h2>Get the best result out of your effort</h2>
+              <p>
+                Turn your efforts into success with ISCAP Services' professional
+                training, practical experience, and job prospects. <br />
+                <br />
+                Learn, Develop, and Achieve!
+              </p>
+              <div class="buttons">
+                <div class="icon-button">
+                  <a href="#about"
+                    ><i class="fa fa-play"></i> Why is ISCAP best?</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="item item-3">
+            <div class="header-text">
+              <!-- <span class="category">Online Learning</span> -->
+              <h2>Online Learning helps you save the time</h2>
+              <p>
+                Learn anytime, anywhere with ISCAP’s online courses. Gain
+                skills, certifications, and hands-on experience without
+                compromising your schedule. <br />
+                <br />
+                Learn smarter, grow faster!
+              </p>
+              <div class="buttons">
+                <div class="icon-button">
+                  <a href="#services"><i class="fa fa-play"></i> Which Courses?</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="services section" id="services">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6">
+        <div class="service-item">
+          <div class="icon">
+            <img
+              src="{% static 'images/service-01.png'%}"
+              
+            />
+          </div>
+          <div class="main-content">
+            <h4 style="font-size: 1.2rem;">Online Certification</h4>
+            <p>
+              With ISCAP Services' online certification programs, which are geared towards flexibility, industry relevance, and career advancement, you can advance your career. Through practical training and internships, you may learn from professionals.
+            </p>
+            <div class="main-button">
+              <a href="{%url 'courses'%}">Get Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="service-item">
+          <div class="icon">
+            <img
+              src="{% static 'images/service-02.png'%}"
+              alt="short courses"
+            />
+          </div>
+          <div class="main-content">
+            <h4 style="font-size: 1.2rem;">Short Courses</h4>
+            <p>
+              Boost your career with ISCAP Services' short courses, designed for
+              quick and effective skill development. Learn in-demand skills in
+              web development, UI/UX, digital marketing, business development,
+              HR, acquire useful skills and more.
+            </p>
+            <div class="main-button">
+              <a href="{%url 'courses'%}">Get Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="service-item">
+          <div class="icon">
+            <img src="{% static 'images/service-03.png'%}" alt="web experts" />
+          </div>
+          <div class="main-content">
+            <h4 style="font-size: 1.2rem;">Best Experts</h4>
+            <p>
+              For all of our training programs, including Web Development, Web
+              Designing, Data Science, Data Analytics, Data Engineering,
+              Blockchain Technology, & more, ISCAP Services has a staff of
+              highly skilled and industry-certified instructors.
+            </p>
+            <div class="main-button">
+              <a href="{%url 'courses'%}">Get Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section about-us" id="about">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 offset-lg-1">
+        <div class="accordion" id="accordionExample">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseOne"
+                aria-expanded="true"
+                aria-controls="collapseOne"
+              >
+                Who are we?
+              </button>
+            </h2>
+            <div
+              id="collapseOne"
+              class="accordion-collapse collapse show"
+              aria-labelledby="headingOne"
+              data-bs-parent="#accordionExample"
+            >
+              <div class="accordion-body">
+                <strong>ISCAP Services</strong> is a leading skill development
+                edtech and career consulting company dedicated to empowering
+                students and freshers with the right skills, guidance, and
+                career opportunities.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTwo"
+                aria-expanded="false"
+                aria-controls="collapseTwo"
+              >
+                What will you learn?
+              </button>
+            </h2>
+            <div
+              id="collapseTwo"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingTwo"
+              data-bs-parent="#accordionExample"
+            >
+              <div class="accordion-body">
+                <strong>ISCAP Services</strong> offers skill development
+                courses, including soft and software training, tailored to
+                industry needs. They provide expert-led training, hands-on
+                internships, certifications, and LORs. Exceptional performers
+                may receive internships within ISCAP and job placement
+                assistance to secure top roles in leading companies.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseThree"
+                aria-expanded="false"
+                aria-controls="collapseThree"
+              >
+                Why ISCAP is the best?
+              </button>
+            </h2>
+            <div
+              id="collapseThree"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingThree"
+              data-bs-parent="#accordionExample"
+            >
+              <div class="accordion-body">
+                <strong>ISCAP Services</strong> is a leading global leader in
+                skill development, offering expert-led, real-world training
+                programs that align with industry trends, preparing
+                professionals for successful careers.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFour">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseFour"
+                aria-expanded="false"
+                aria-controls="collapseFour"
+              >
+                What courses do we offer?
+              </button>
+            </h2>
+            <div
+              id="collapseFour"
+              class="accordion-collapse collapse"
+              aria-labelledby="headingFour"
+              data-bs-parent="#accordionExample"
+            >
+              <div class="accordion-body">
+                <strong>ISCAP Services</strong> offers skill development courses
+                for job readiness, including soft skills training and software
+                courses in fields like web development, UI/UX design, data
+                science, data analytics, and many more. Courses include hands-on
+                internships, certifications, and LORs, with exceptional students
+                potentially receiving direct internship opportunities and job
+                placement assistance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 align-self-center">
+        <div class="section-heading">
+          <h6>About Us</h6>
+          <h2>Why Choose Us?</h2>
+          <p>
+            ISCAP Services offers comprehensive career support, guiding students
+            from career counselling to top-package placements. They offer
+            industry-relevant skill development courses and hands-on
+            internships, with successful candidates receiving certifications and
+            LORs. Top performers may secure direct hiring opportunities or
+            access stipend-based extended internships. ISCAP provides flexible
+            learning options and real-world exposure, paving the way for career
+            growth and success.
+          </p>
+          <div class="main-button">
+            <a href="{%url 'about'%}">Discover More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section fun-facts">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="wrapper">
+          <div class="row">
+            <div class="col-lg-3 col-md-6">
+              <div class="counter">
+                <h2
+                  class="timer count-title count-number"
+                  data-to="150"
+                  data-speed="1000"
+                ></h2>
+                <p class="count-text">Happy Students</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="counter">
+                <h2
+                  class="timer count-title count-number"
+                  data-to="804"
+                  data-speed="1000"
+                ></h2>
+                <p class="count-text">Course Hours</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="counter">
+                <h2
+                  class="timer count-title count-number"
+                  data-to="50"
+                  data-speed="1000"
+                ></h2>
+                <p class="count-text">Employed Students</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="counter end">
+                <h2
+                  class="timer count-title count-number"
+                  data-to="5"
+                  data-speed="1000"
+                ></h2>
+                <p class="count-text">Years Experience</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="team section" id="team">
+  <div class="container">
+    <div class="title" style="display: flex; justify-content: center; padding-bottom: 200px; margin-top: -100px;">
+      <h2>Meet Our Team</h2>
+    </div>
+    <div class="row">
+      <div class="col-lg-3 col-md-6">
+        <div class="team-member">
+          <div class="main-content">
+            <img src="assets/images/member-01.jpg" alt="" />
+            <span class="category">UX Teacher</span>
+            <h4>Sophia Rose</h4>
+            <ul class="social-icons">
+              <li>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="team-member">
+          <div class="main-content">
+            <img src="{% static 'images/member-02.jpg'%}" alt="" />
+            <span class="category">Graphic Teacher</span>
+            <h4>Cindy Walker</h4>
+            <ul class="social-icons">
+              <li>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="team-member">
+          <div class="main-content">
+            <img src="assets/images/member-03.jpg" alt="" />
+            <span class="category">Full Stack Master</span>
+            <h4>David Hutson</h4>
+            <ul class="social-icons">
+              <li>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="team-member">
+          <div class="main-content">
+            <img src="a{% static 'images/member-04.jpg' %}" alt="" />
+            <span class="category">Digital Animator</span>
+            <h4>Stella Blair</h4>
+            <ul class="social-icons">
+              <li>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="section testimonials">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="owl-carousel owl-testimonials">
+          <div class="item">
+            <p>
+              “Thanks to ISCAP Services, I not only improved my technical skills
+              but also gained confidence in my professional abilities. The LOR
+              and certification added great value to my resume!”
+            </p>
+            <div class="author">
+              <img src="{% static 'images/man.png'%}" alt="" />
+              <span class="category">Business Development Executive </span>
+              <h4>Vikram T.</h4>
+            </div>
+          </div>
+          <div class="item">
+            <p>
+              “ISCAP's internship program gave me practical exposure that helped
+              me secure a high-paying job. Their placement assistance is truly
+              commendable!”
+            </p>
+            <div class="author">
+              <img src="{% static 'images/man.png'%}" alt="" />
+              <span class="category">Digital Marketing Specialist </span>
+              <h4>Priya K.</h4>
+            </div>
+          </div>
+          <div class="item">
+            <p>
+              “ISCAP Services provided me with the perfect platform to develop
+              my skills and gain real-world experience. The internship and
+              certification programs helped me land a great job opportunity!”
+            </p>
+            <div class="author">
+              <img src="{% static 'images/man.png'%}" alt="" />
+              <span class="category">Web Developer</span>
+              <h4>Rahul S.</h4>
+            </div>
+          </div>
+          <div class="item">
+            <p>
+              “The career counseling and skill development courses at ISCAP were
+              incredibly helpful. The hands-on training and expert guidance made
+              me industry-ready.”
+            </p>
+            <div class="author">
+              <img src="{% static 'images/man.png'%}" alt="" />
+              <span class="category">UI/UX Designer</span>
+              <h4>Ananya M.</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 align-self-center">
+        <div class="section-heading">
+          <h6>TESTIMONIALS</h6>
+          <h2>What they say about us?</h2>
+          <p>
+            Students and professionals trust ISCAP Services for career growth!
+            With skill development, internships, and job placements, we provide
+            expert guidance and industry-recognized certifications, transforming
+            careers and unlocking top opportunities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="section events" id="events">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <div class="section-heading">
+          <h6>Schedule</h6>
+          <h2>Upcoming Events</h2>
+        </div>
+      </div>
+      <div class="col-lg-12 col-md-6">
+        <div class="item">
+          <div class="row">
+            <div class="col-lg-3">
+              <div class="image">
+                <img src="{% static 'images/event-01.jpg'%}" alt="" />
+              </div>
+            </div>
+            <div class="col-lg-9">
+              <ul>
+                <li>
+                  <span class="category">Web Design</span>
+                  <h4>UI Best Practices</h4>
+                </li>
+                <li>
+                  <span>Date:</span>
+                  <h6>16 Feb 2036</h6>
+                </li>
+                <li>
+                  <span>Duration:</span>
+                  <h6>22 Hours</h6>
+                </li>
+                <li>
+                  <span>Price:</span>
+                  <h6>$120</h6>
+                </li>
+              </ul>
+              <a href="#"><i class="fa fa-angle-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-12 col-md-6">
+        <div class="item">
+          <div class="row">
+            <div class="col-lg-3">
+              <div class="image">
+                <img src="{% static 'images/event-02.jpg'%}" alt="" />
+              </div>
+            </div>
+            <div class="col-lg-9">
+              <ul>
+                <li>
+                  <span class="category">Front End</span>
+                  <h4>New Design Trend</h4>
+                </li>
+                <li>
+                  <span>Date:</span>
+                  <h6>24 Feb 2036</h6>
+                </li>
+                <li>
+                  <span>Duration:</span>
+                  <h6>30 Hours</h6>
+                </li>
+                <li>
+                  <span>Price:</span>
+                  <h6>$320</h6>
+                </li>
+              </ul>
+              <a href="#"><i class="fa fa-angle-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-12 col-md-6">
+        <div class="item">
+          <div class="row">
+            <div class="col-lg-3">
+              <div class="image">
+                <img src="{% static 'images/event-03.jpg'%}" alt="" />
+              </div>
+            </div>
+            <div class="col-lg-9">
+              <ul>
+                <li>
+                  <span class="category">Full Stack</span>
+                  <h4>Web Programming</h4>
+                </li>
+                <li>
+                  <span>Date:</span>
+                  <h6>12 Mar 2036</h6>
+                </li>
+                <li>
+                  <span>Duration:</span>
+                  <h6>48 Hours</h6>
+                </li>
+                <li>
+                  <span>Price:</span>
+                  <h6>$440</h6>
+                </li>
+              </ul>
+              <a href="#"><i class="fa fa-angle-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- <div class="contact-us section" id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 align-self-center">
+        <div class="section-heading">
+          <h6>Contact Us</h6>
+          <h2>Feel free to contact us anytime</h2>
+          <p>
+            Thank you for choosing our templates. We provide you best CSS
+            templates at absolutely 100% free of charge. You may support us by
+            sharing our website to your friends.
+          </p>
+          <div class="special-offer">
+            <span class="offer">off<br /><em>50%</em></span>
+            <h6>Valide: <em>24 April 2036</em></h6>
+            <h4>Special Offer <em>50%</em> OFF!</h4>
+            <a href="#"><i class="fa fa-angle-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="contact-us-content">
+          <form id="contact-form" action="" method="post">
+            <div class="row">
+              <div class="col-lg-12">
+                <fieldset>
+                  <input
+                    type="name"
+                    name="name"
+                    id="name"
+                    placeholder="Your Name..."
+                    autocomplete="on"
+                    required
+                  />
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <input
+                    type="text"
+                    name="email"
+                    id="email"
+                    pattern="[^ @]*@[^ @]*"
+                    placeholder="Your E-mail..."
+                    required=""
+                  />
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <textarea
+                    name="message"
+                    id="message"
+                    placeholder="Your Message"
+                  ></textarea>
+                </fieldset>
+              </div>
+              <div class="col-lg-12">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="orange-button">
+                    Send Message Now
+                  </button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+{%endblock%}
